@@ -1,0 +1,61 @@
+[
+  {
+    "id": "photon-N-3665399128-16.944-82.235",
+    "name": "Kakinada",
+    "type": "City",
+    "subtitle": "Kakinada Urban Mandal, Andhra Pradesh, India",
+    "district": "Kakinada Urban Mandal",
+    "state": "Andhra Pradesh",
+    "country": "India",
+    "country_code": "IN",
+    "lat": 16.9437385,
+    "lon": 82.2350607,
+    "timezone": "Asia/Kolkata"
+  },
+  {
+    "id": "photon-R-113314-30.265--97.747",
+    "name": "Austin",
+    "type": "City",
+    "subtitle": "Travis, Texas, United States",
+    "district": "Travis",
+    "state": "Texas",
+    "country": "United States",
+    "country_code": "US",
+    "lat": 30.2649261,
+    "lon": -97.7474086,
+    "timezone": "America/Chicago"
+  },
+  {
+    "id": "photon-N-12094979552-16.928-81.794",
+    "name": "Vemagiri",
+    "type": "Landmark",
+    "subtitle": "Kadiam Mandal, Andhra Pradesh, India",
+    "district": "Kadiam Mandal",
+    "state": "Andhra Pradesh",
+    "country": "India",
+    "country_code": "IN",
+    "lat": 16.9277219,
+    "lon": 81.7936156,
+    "timezone": "Asia/Kolkata"
+  },
+  {
+    "id": "photon-R-148606-53.822--2.717",
+    "name": "Preston",
+    "type": "City",
+    "placeType": "city",
+    "categoryLabel": "City",
+    "targetZoom": 13,
+    "targetPitch": 42,
+    "extent": null,
+    "source": null,
+    "fullAddress": null,
+    "subtitle": "Lancashire, England, United Kingdom",
+    "district": "Lancashire",
+    "state": "England",
+    "country": "United Kingdom",
+    "country_code": "GB",
+    "lat": 53.8221093,
+    "lon": -2.7168367,
+    "timezone": "Europe/London"
+  }
+]

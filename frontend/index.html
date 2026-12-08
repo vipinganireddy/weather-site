@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Atmos — Weather</title>
+    <meta name="description" content="Real-time 3D Earth weather explorer with live solar terminator, NASA Black Marble night city lights, RainViewer Doppler radar, rooftop geocoding, and multi-source station consensus telemetry." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Atmos — 3D Global Weather &amp; Air Quality" />
+    <meta property="og:description" content="Interactive 3D Earth weather platform combining WeatherAPI, WAQI ground stations, Open-Meteo consensus forecasting, Doppler radar, and NASA nightlights." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+    <link rel="dns-prefetch" href="https://server.arcgisonline.com">
+    <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin>
+    <link rel="dns-prefetch" href="https://services.arcgisonline.com">
+    <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+    <link rel="dns-prefetch" href="https://s3.amazonaws.com">
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+    <link rel="dns-prefetch" href="https://tiles.openfreemap.org">
+    <link rel="preconnect" href="https://api.rainviewer.com" crossorigin>
+    <link rel="dns-prefetch" href="https://api.rainviewer.com">
+    <link rel="preconnect" href="https://tilecache.rainviewer.com" crossorigin>
+    <link rel="dns-prefetch" href="https://tilecache.rainviewer.com">
+    <link rel="preconnect" href="https://gibs.earthdata.nasa.gov" crossorigin>
+    <link rel="dns-prefetch" href="https://gibs.earthdata.nasa.gov">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#000000] text-neutral-200 font-sans antialiased overflow-x-hidden selection:bg-white/10 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

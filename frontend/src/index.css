@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent-1: #38BDF8;
+    --accent-2: #FBBF24;
+    --glow-color: rgba(56, 189, 248, 0.24);
+    --card-border-hover: rgba(255, 255, 255, 0.20);
+  }
+
+  html {
+    overflow-y: scroll;
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+    background-color: #000000;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Comfortable touch slider thumb (mobile & desktop) */
+input[type='range'].atmos-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-y;
+}
+
+input[type='range'].atmos-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #0b0c0f;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  input[type='range'].atmos-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Transparent WebGL Container, Isolated Compositing Layer & Removal of MapLibre Controls */
+.atmos-globe-container {
+  contain: strict;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.atmos-globe-container,
+.atmos-globe-container .maplibregl-canvas-container,
+.atmos-globe-container .maplibregl-canvas {
+  background: transparent !important;
+  outline: none !important;
+}
+
+.atmos-glass {
+  background: rgba(11, 15, 23, 0.58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.atmos-glass:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(13, 18, 28, 0.64);
+}
+
+/* Solid-translucent Obsidian Glass (ZERO backdrop-filter shader pass for header pills & quick-jump chips) */
+.atmos-pill {
+  background: rgba(10, 14, 22, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.atmos-pill:hover {
+  background: rgba(14, 19, 30, 0.88);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* 2-phase GPU transition applied directly on .atmos-glass tiles (no dynamic backdrop-filter changes) */
+.weather-tile {
+  --tile-delay: 0ms;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.988);
+  transition-property: opacity, transform, border-color, background-color;
+  transition-duration: 440ms, 440ms, 220ms, 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), ease, ease;
+  transition-delay: var(--tile-delay), var(--tile-delay), 0ms, 0ms;
+}
+
+.weather-tile.weather-tile--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.weather-tile.weather-tile--exiting {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.988);
+  transition-duration: 280ms, 280ms, 180ms, 180ms;
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+}
+
+/* Lightweight inner element micro-motion & keyframes */
+.atmos-stagger-row {
+  --stagger-delay: 0ms;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 360ms, 360ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger-delay), var(--stagger-delay);
+}
+
+.atmos-stagger-row.atmos-stagger-row--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes atmos-icon-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.03);
+  }
+}
+
+@keyframes atmos-live-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes atmos-vane-sway {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes atmos-pin-ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.atmos-icon-breathe {
+  animation: atmos-icon-breathe 4s ease-in-out infinite;
+}
+
+.atmos-live-pulse {
+  animation: atmos-live-pulse 2.4s ease-in-out infinite;
+}
+
+.atmos-vane-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmos-vane-sway 4.4s ease-in-out infinite;
+}
+
+.atmos-pin-ring {
+  animation: atmos-pin-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-tile,
+  .weather-tile.weather-tile--visible,
+  .weather-tile.weather-tile--exiting,
+  .atmos-stagger-row,
+  .atmos-stagger-row.atmos-stagger-row--visible {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
+  }
+  .weather-tile *,
+  .atmos-icon-breathe,
+  .atmos-live-pulse,
+  .atmos-vane-sway,
+  .atmos-pin-ring {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-logo,
+.maplibregl-ctrl-bottom-right {
+  display: none !important;
+}
+
+/* Minimalist Neutral Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
